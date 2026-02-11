@@ -1,10 +1,10 @@
 {
-  "name": "@fhuang/mcp-mysql-server",
+  "name": "@iflow-mcp/huangfeng19820712-mcp-mysql-server",
   "version": "1.2.0",
   "description": "The Model Context Protocol (MCP) server establishes a standardized JSON-RPC 2.0 interface for MySQL operations, enabling CRUD execution, transaction management, and ddl",
   "type": "module",
   "bin": {
-    "mcp-mysql": "./build/index.js"
+    "iflow-mcp-huangfeng19820712-mcp-mysql-server": "./build/index.js"
   },
   "files": [
     "build"

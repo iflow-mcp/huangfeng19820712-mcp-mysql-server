@@ -123,23 +123,22 @@ class MySQLServer {
       };
     }
 
-    if (!this.config) {
-      logger.error('No database configuration provided. Please provide a MySQL URL as a command line argument');
-      logger.error('Example: node xxx.js mysql://user:password@localhost:3306/mydb');
-      process.exit(1);
+    // Only initialize connection pool if config is provided
+    if (this.config) {
+      this.pool = mysql.createPool({
+        host: this.config.host,
+        user: this.config.user,
+        password: this.config.password,
+        database: this.config.database,
+        port: this.config.port,
+        waitForConnections: true,
+        connectionLimit: Number(process.env.CONNECTION_LIMIT || 10),
+        queueLimit: Number(process.env.QUEUE_LIMIT || 0),
+      });
+      logger.info('config>' + JSON.stringify({ ...this.config, password: '******' }));
+    } else {
+      logger.info('No database configuration provided. Server started in standalone mode. Use connect_db tool to connect.');
     }
-
-    // 初始化连接池
-    this.pool = mysql.createPool({
-      host: this.config.host,
-      user: this.config.user,
-      password: this.config.password,
-      database: this.config.database,
-      port: this.config.port,
-      waitForConnections: true,
-      connectionLimit: Number(process.env.CONNECTION_LIMIT || 10),
-      queueLimit: Number(process.env.QUEUE_LIMIT || 0),
-    });
 
     this.setupToolHandlers();
 
@@ -149,7 +148,6 @@ class MySQLServer {
       await this.cleanup();
       process.exit(0);
     });
-    logger.info('config>' + JSON.stringify({ ...this.config, password: '******' }));
   }
 
   private async cleanup() {
